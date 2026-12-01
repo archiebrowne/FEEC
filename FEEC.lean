@@ -24,3 +24,4 @@ import FEEC.DeRham.PoincareLemma
 import FEEC.Tensor.Main
 import FEEC.Fourier.Rate
 import FEEC.Fourier.Convergence
+import FEEC.Fourier.CompactInverse
