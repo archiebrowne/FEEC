@@ -96,6 +96,19 @@ noncomputable def testFormsToLp : testForms Ω k →ₗ[ℝ] L2Form Ω k where
   map_add' φ ψ := IsTestForm.toLp_add φ.2 ψ.2
   map_smul' c φ := IsTestForm.toLp_const_smul c φ.2
 
+/-- Smooth, compactly supported forms on an open set are dense in ambient `L²`. -/
+theorem denseRange_testFormsToLp (hΩ : IsOpen Ω) : DenseRange (testFormsToLp Ω k) := by
+  have : CompleteSpace (Covector E k) := FiniteDimensional.complete ℝ _
+  change Dense (LinearMap.range (testFormsToLp Ω k) : Set (L2Form Ω k))
+  rw [Submodule.dense_iff_topologicalClosure_eq_top]
+  have horth : (LinearMap.range (testFormsToLp Ω k)).orthogonal = ⊥ := by
+    apply (Submodule.eq_bot_iff _).mpr
+    intro w hw
+    refine HasWeakExtDeriv.eq_zero_of_forall_inner_toLp_eq_zero hΩ fun φ hφ ↦ ?_
+    exact Submodule.inner_left_of_mem_orthogonal
+      (show hφ.toLp ∈ LinearMap.range (testFormsToLp Ω k) from ⟨⟨φ, hφ⟩, rfl⟩) hw
+  rw [← Submodule.orthogonal_orthogonal_eq_closure, horth, Submodule.bot_orthogonal_eq_top]
+
 variable (Ω k) in
 /-- The `L²` class of the codifferential, as a linear map on test forms. -/
 noncomputable def testFormsCodiffToLp : testForms Ω (k + 1) →ₗ[ℝ] L2Form Ω k where

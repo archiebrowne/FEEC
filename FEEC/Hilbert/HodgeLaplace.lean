@@ -90,6 +90,20 @@ theorem isSolution_iff_isGenSolution {f : W₁} {σ : V₀} {u : V₁} {p : S.ha
 
 variable {S}
 
+/-- Subtracting two mixed solutions gives a mixed solution for the difference of the loads. -/
+theorem IsSolution.sub {f g : W₁} {σ σ' : V₀} {u u' p p' : V₁}
+    (h : S.IsSolution f σ u p) (h' : S.IsSolution g σ' u' p') :
+    S.IsSolution (f - g) (σ - σ') (u - u') (p - p') := by
+  refine ⟨S.harmonic.sub_mem h.harmonic h'.harmonic, ?_, ?_, ?_⟩
+  · intro τ
+    simp only [map_sub, inner_sub_left, inner_sub_right]
+    linarith only [h.eq₀ τ, h'.eq₀ τ]
+  · intro v
+    simp only [map_sub, inner_sub_left]
+    linarith only [h.eq₁ v, h'.eq₁ v]
+  · intro q hq
+    simp only [map_sub, inner_sub_left, h.eq₂ q hq, h'.eq₂ q hq, sub_zero]
+
 /-! ### The ambient Hilbert space for the existence proof -/
 
 /-- The Hilbert space `V₀ × V₁ × 𝔥` (with the `L²`-product norm) in which the mixed problem is
