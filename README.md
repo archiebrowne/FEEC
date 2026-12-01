@@ -51,7 +51,8 @@ Regularity of the solution is proved by expanding in cosine/sine eigenforms.
 - **Intervals:** an unconditional `O(h)` theorem
   ([`interval_mixed_convergence`](FEEC/Interval/Convergence.lean)).
 - **Boxes:** mesh-independent stability and quasi-optimality
-  ([`box_tensor_galerkin`](FEEC/Tensor/Main.lean)).
+  ([`box_tensor_galerkin`](FEEC/Tensor/Main.lean)) and graph-norm convergence for every
+  fixed square-integrable load ([`box_tensor_converges`](FEEC/Fourier/Convergence.lean)).
 
 ## Not covered
 

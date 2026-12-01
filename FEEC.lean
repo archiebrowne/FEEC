@@ -23,3 +23,4 @@ import FEEC.Interval.Convergence
 import FEEC.DeRham.PoincareLemma
 import FEEC.Tensor.Main
 import FEEC.Fourier.Rate
+import FEEC.Fourier.Convergence
