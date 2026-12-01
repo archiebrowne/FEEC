@@ -50,6 +50,20 @@ theorem gridInverse_isSymmetric (hab : ∀ i, a i < b i) {N : Fin n → ℕ}
   unfold gridInverse
   apply solutionOperator_isSymmetric
 
+/-- Each grid inverse has finite rank in the ambient space of square-integrable forms. -/
+instance finiteDimensional_range_gridInverse (hab : ∀ i, a i < b i) {N : Fin n → ℕ}
+    (hN : ∀ i, 0 < N i) (k : ℕ) :
+    FiniteDimensional ℝ (LinearMap.range (gridInverse e hab hN k).toLinearMap) := by
+  let W := Submodule.span ℝ
+    (Set.range fun p : Idx N (k + 1) ↦ shapeLp e a b N p.1 (fun i ↦ (p.2 i : ℕ)))
+  haveI : FiniteDimensional ℝ W := FiniteDimensional.span_of_finite ℝ (Set.finite_range _)
+  apply Submodule.finiteDimensional_of_le (S₂ := W)
+  rintro _ ⟨f, rfl⟩
+  obtain ⟨σ, u, p, hs⟩ := exists_isSolution (gridPoincare e hab hN k) f
+  change solutionOperator (gridPoincare e hab hN k) f ∈ W
+  rw [hs.solutionOperator_apply (gridPoincare e hab hN k)]
+  exact (mem_subcomplex_iff e hab hN _ _).mp u.property
+
 /-- Fourier multiplier equation for the inverse, including zero frequency. -/
 theorem boxInverse_multiplier (hab : ∀ i, a i < b i) (k : ℕ)
     (f : L2Form (box e a b) (k + 1)) (m : Fin n → ℕ) :
