@@ -37,6 +37,21 @@ freedom.
 
 ## M3 — A simplicial mesh of a box and the global Whitney spaces
 
+**Refined route (in progress).** No Stokes theorem and no cell-by-cell argument:
+* `DeRham/WeakWhitney.lean`: for Lipschitz functions that are affine near every point off a
+  null set, the class of `∑ⱼ (−1)ʲ fⱼ dfₖ…` has weak derivative `(k+1) df₀ ∧ ⋯ ∧ df_k`. Proof:
+  mollify; the classical identity holds for the mollified functions; their gradients converge
+  a.e. (mollifying an affine function is the identity locally) and are bounded by the
+  Lipschitz constants.
+* `Tensor/KuhnHat.lean`: closed form of the Kuhn hats,
+  `λ_z = max(0, 1 − max⁺(t − z) − max⁺(z − t))`. They are piecewise affine off the hyperplanes
+  `tᵢ ∈ ℤ`, `tᵢ − tⱼ ∈ ℤ`, and form a partition of unity.
+* `Tensor/KuhnWhitney.lean`: the global space is the span over **all** tuples of nodes. Tuples
+  that are not simplices give zero. Then `d φ_τ = (k+1) ∑_z φ_{(z,τ)}`, by the partition of
+  unity and `∑_z dλ_z = 0`.
+
+Original outline:
+
 * Kuhn (Freudenthal) triangulation of the tensor grid of Part G: each cell is split into `n!`
   simplices by the orderings of the coordinates.
 * Global barycentric functions are the piecewise-linear hats `λ_v`, which are Lipschitz.
