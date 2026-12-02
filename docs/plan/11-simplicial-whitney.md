@@ -37,7 +37,7 @@ freedom.
 
 ## M3 — A simplicial mesh of a box and the global Whitney spaces
 
-**Refined route (in progress).** No Stokes theorem and no cell-by-cell argument:
+**Done**, by this route. No Stokes theorem and no cell-by-cell argument:
 * `DeRham/WeakWhitney.lean`: for Lipschitz functions that are affine near every point off a
   null set, the class of `∑ⱼ (−1)ʲ fⱼ dfₖ…` has weak derivative `(k+1) df₀ ∧ ⋯ ∧ df_k`. Proof:
   mollify; the classical identity holds for the mollified functions; their gradients converge

@@ -30,3 +30,4 @@ import FEEC.Fourier.Spectral
 import FEEC.Fourier.RateC1
 import FEEC.DeRham.WhitneyDOF
 import FEEC.DeRham.WhitneyBasis
+import FEEC.Tensor.KuhnWhitney

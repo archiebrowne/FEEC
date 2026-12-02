@@ -160,7 +160,12 @@ which equals `k!` times the face integral since traces are constant), and are li
 independent. **M2 done** (`DeRham/Dimension.lean`, `DeRham/WhitneyBasis.lean`):
 `dim 𝓟₁⁻Λᵏ ≤ C(n+1,k+1)`, so the Whitney forms are a basis of `𝓟₁⁻Λᵏ` (`span_whitney`), with
 the interpolation formula `ω = ∑_σ (ℓ_σ ω / k!) φ_σ` (`eq_sum_whitney`), unisolvence of the face
-degrees of freedom (`eq_zero_of_dof_eq_zero`), and constant traces on `k`-faces. Not yet: meshes and global spaces (M3), commuting
+degrees of freedom (`eq_zero_of_dof_eq_zero`), and constant traces on `k`-faces. **M3 done** (`DeRham/WeakWhitney.lean`, `Tensor/KuhnHat.lean`,
+`Tensor/KuhnWhitney.lean`): Whitney-type forms of Lipschitz, a.e. locally affine functions
+have weak derivative `(k+1) df₀ ∧ ⋯ ∧ df_k` (by mollification); the Kuhn triangulation's hat
+functions (closed form) are such functions and a partition of unity; the global Whitney forms
+span a finite-dimensional **subcomplex of the `L²` de Rham complex of the box**
+(`kuhnSubcomplex`). Not yet: commuting
 projections (M4), convergence (M5).
 
 ## Not done (see `docs/plan/00-overview.md`)
