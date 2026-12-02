@@ -53,11 +53,14 @@ Regularity of the solution is proved by expanding in cosine/sine eigenforms.
 - **Boxes:** mesh-independent stability and quasi-optimality
   ([`box_tensor_galerkin`](FEEC/Tensor/Main.lean)) and graph-norm convergence for every
   fixed square-integrable load ([`box_tensor_converges`](FEEC/Fourier/Convergence.lean)).
+- **Spectral convergence on boxes:** `‖K − K_h‖ ≤ C h` for the inverse Hodge Laplacian
+  ([`exists_norm_inverse_sub_le`](FEEC/Fourier/ImprovedEstimate.lean)), hence min–max
+  eigenvalue convergence with rate `h` and no spurious modes
+  ([`Spectral.lean`](FEEC/Fourier/Spectral.lean)).
 
 ## Not covered
 
-- Simplicial meshes, general (Lipschitz) domains, higher polynomial degree, and eigenvalue
-  convergence. On those domains and meshes, closedness and the bounded commuting projection
+- Simplicial meshes, general (Lipschitz) domains, and higher polynomial degree. On those domains and meshes, closedness and the bounded commuting projection
   remain hypotheses of the general theorems.
 - Data that is merely `H¹`, rather than smooth and compactly supported, for the rate.
 

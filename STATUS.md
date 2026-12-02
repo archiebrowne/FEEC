@@ -121,6 +121,22 @@ Limits: data must be smooth with compact support in the box (the bound extends t
 `H¹`-closure by continuity, not formalised; general `H¹` data would need Neumann-data
 regularity); uniform grids; `key_estimate` in `Rate.lean` uses `maxHeartbeats 400000`.
 
+## Operator-norm and spectral convergence on a box (plan: `docs/plan/09-norm-convergence.md`)
+
+For every `L²` load of positive degree, the Galerkin errors satisfy
+`‖σ − σh‖ + ‖d(u − uh)‖ + ‖u − uh‖ ≤ C h ‖f‖` in `L²` (`ImprovedSigma`, `ImprovedDu`,
+`ImprovedEstimate`), so `‖boxInverse − gridInverse‖ ≤ C h`
+(`Fourier.exists_norm_inverse_sub_le`). Consequences (`Fourier/Spectral.lean`):
+`exists_abs_minimax_sub_le` (min–max values — the eigenvalues of the inverse in decreasing
+order with multiplicity — converge uniformly in the index with rate `h`) and
+`no_spurious_modes`. Ingredients: a gap lemma (`Discrete/Gap.lean`), Fourier synthesis in
+`HΛ`, regularity for `L²` loads and for elements orthogonal to `ker d` (`RegularityL2`),
+Weyl's inequality for min–max values (`Hilbert/MinMax.lean`).
+
+Limits: the identification of min–max values with the ordered eigenvalues (Courant–Fischer
+for compact operators) is not formalised; several helper lemmas in the improved-estimate
+files use `maxHeartbeats 400000`.
+
 ## Not done (see `docs/plan/00-overview.md`)
 
 * Closedness of the `L²` de Rham complex on domains other than boxes (star-shaped,
