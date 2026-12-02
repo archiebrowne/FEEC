@@ -27,3 +27,4 @@ import FEEC.Fourier.Convergence
 import FEEC.Fourier.CompactInverse
 import FEEC.Fourier.EigenvalueConvergence
 import FEEC.Fourier.Spectral
+import FEEC.Fourier.RateC1

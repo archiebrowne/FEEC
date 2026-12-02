@@ -40,6 +40,8 @@ theorem so callers can use the result with solutions they already have.
 
 ## I.2 Eigenvalue convergence on boxes
 
+Done: see [09-norm-convergence.md](09-norm-convergence.md).
+
 Define the continuous and discrete solution operators $Kf=u$ and $K_hf=u_h$ on the
 common ambient $L^2$ space. Prove self-adjointness and positivity from the mixed equations.
 Use [the Fourier multiplier identity](../../FEEC/Fourier/Regularity.lean#L61) and
@@ -56,6 +58,8 @@ approximation to prove convergence of the ordered positive eigenvalues, with mul
 of the mixed Hodge Laplacian. [Arnold–Falk–Winther, §§3.5–3.6](https://arxiv.org/abs/0906.4325)
 
 ## I.3 An $H^1$ load estimate
+
+Done for $C^1$ loads: see [10-h1-rate.md](10-h1-rate.md). Density in $H^1$ remains.
 
 First extend the rate by continuity to the $H^1$-closure of the test forms. For general
 $H^1$ loads, a constant top-degree form on an interval gives a test case. Its weighted

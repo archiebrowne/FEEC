@@ -137,6 +137,19 @@ Limits: the identification of min–max values with the ordered eigenvalues (Cou
 for compact operators) is not formalised; several helper lemmas in the improved-estimate
 files use `maxHeartbeats 400000`.
 
+## Rate for `C¹` loads (plan: `docs/plan/10-h1-rate.md`)
+
+`Fourier/RateC1.lean`, `box_tensor_rate_C1`: the `O(h)` bound
+`‖σ − σh‖ + ‖u − uh‖ + ‖p − ph‖ ≤ C h (‖f‖ + ∑ᵢ ‖∂ᵢ φ‖)` holds for every load `f = [φ]` with
+`φ` a `C¹` form on `E` — no compact support or boundary condition. The only new error term,
+`‖d(σ − σh)‖`, is split into the projection error of `f` (physical-space approximation for
+`C¹` forms, `Tensor/ApproxC1.lean`, via `H¹` convergence of cosine series, `CosineH1`, and
+integration by parts on the box against sine factors, `BoxIBP`) and of the coexact part
+`f − dσ`, whose Fourier seminorm equals `‖df‖²` (`Coexact`).
+
+Limits: extending to all of `H¹(box)` by density is not formalised; several helpers in
+`RateC1.lean` and the main theorem use `maxHeartbeats 400000`.
+
 ## Not done (see `docs/plan/00-overview.md`)
 
 * Closedness of the `L²` de Rham complex on domains other than boxes (star-shaped,

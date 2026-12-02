@@ -62,6 +62,8 @@ Regularity of the solution is proved by expanding in cosine/sine eigenforms.
 
 - Simplicial meshes, general (Lipschitz) domains, and higher polynomial degree. On those domains and meshes, closedness and the bounded commuting projection
   remain hypotheses of the general theorems.
-- Data that is merely `H¹`, rather than smooth and compactly supported, for the rate.
+- Loads in `H¹` that are not `C¹` up to the boundary, for the rate (the rate holds for every
+  `C¹` load, [`box_tensor_rate_C1`](FEEC/Fourier/RateC1.lean); density in `H¹` is not
+  formalised).
 
 See `docs/plan/` for the informal plans and `STATUS.md` for a file-by-file account.
