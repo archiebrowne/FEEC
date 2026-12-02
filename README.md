@@ -58,6 +58,13 @@ Regularity of the solution is proved by expanding in cosine/sine eigenforms.
   eigenvalue convergence with rate `h` and no spurious modes
   ([`Spectral.lean`](FEEC/Fourier/Spectral.lean)).
 
+- **Smooth forms are dense in `HΛ` of a box**
+  ([`exists_smooth_near`](FEEC/DeRham/SmoothingLimit.lean)), via a smoothing operator that
+  commutes with `d`.
+- **Whitney forms** on a simplex (basis of `𝓟₁⁻Λᵏ`, unisolvence) and on the Kuhn
+  triangulation of a box (a subcomplex of `HΛ`,
+  [`kuhnSubcomplex`](FEEC/Tensor/KuhnWhitney.lean)).
+
 ## Not covered
 
 - Simplicial meshes, general (Lipschitz) domains, and higher polynomial degree. On those domains and meshes, closedness and the bounded commuting projection

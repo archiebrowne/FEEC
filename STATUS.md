@@ -165,7 +165,11 @@ degrees of freedom (`eq_zero_of_dof_eq_zero`), and constant traces on `k`-faces.
 have weak derivative `(k+1) df₀ ∧ ⋯ ∧ df_k` (by mollification); the Kuhn triangulation's hat
 functions (closed form) are such functions and a partition of unity; the global Whitney forms
 span a finite-dimensional **subcomplex of the `L²` de Rham complex of the box**
-(`kuhnSubcomplex`). Not yet: commuting
+(`kuhnSubcomplex`). **M4a done** (`DeRham/Smoothing*.lean`): a smoothing operator on the box
+(`R_s ω = ∫ ρ(y) Φ_{s,y}^* ω dy`, shrink-and-translate pullbacks) that is smooth, uniformly
+`L²`-bounded, commutes with `d` on `HΛ` (`extDeriv_smoothOp`) and converges to the identity;
+corollary **smooth forms are dense in `HΛ(box)`** (`exists_smooth_near`). Not yet: the rest of the
+commuting
 projections (M4), convergence (M5).
 
 ## Not done (see `docs/plan/00-overview.md`)

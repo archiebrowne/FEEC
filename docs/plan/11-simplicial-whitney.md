@@ -65,7 +65,7 @@ Original outline:
 **Refined plan (Christiansen–Winther smoothed projection).**
 `π_h = (I_h R|_{V_h})⁻¹ I_h R`, where `R` is a smoothing operator that commutes with `d` and
 `I_h` is the canonical face-integral interpolant.
-* **M4a — commuting smoothing on the box** (`DeRham/Smoothing.lean`).
+* **M4a — commuting smoothing on the box** (`DeRham/Smoothing*.lean`) — done.
   * `R_s ω = ∫ ρ(y) Φ_{s,y}^* ω dy` with `Φ_{s,y}(x) = c + (1−s)(x − c) + s r y`. These
     maps send a neighbourhood of the closed box into the open box.
   * Properties: smooth; uniformly `L²`-bounded; `d R_s = R_s d` on `HΛ`; `R_s ω → ω`.
