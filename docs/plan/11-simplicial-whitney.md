@@ -25,7 +25,7 @@ simplex. `λᵢ = b.coord i` are the barycentric coordinates and `gᵢ` the grad
   the face integrals.
 * Linear independence of `{φ_τ : τ strictly increasing}`.
 
-## M2 — Unisolvence
+## M2 — Unisolvence — done
 
 `{φ_τ}` spans `𝓟₁⁻Λᵏ`. Route: `dim 𝓟₁⁻Λᵏ = C(n,k) + C(n,k+1) = C(n+1,k+1)`.
 * `κ` is injective on `𝓗₀Λᵏ⁺¹`.

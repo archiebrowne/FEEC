@@ -157,7 +157,10 @@ the barycentric Whitney forms `φ_τ = k! ∑ⱼ (−1)ʲ λ_{τⱼ} dλ_{τ₀}
 in the `j`-th term) satisfy `dφ_τ = (k+1)! dλ_{τ₀} ∧ ⋯ ∧ dλ_{τₖ}`, lie in `𝓟₁⁻Λᵏ`, are dual to
 the face degrees of freedom (`whitney_apply_face`: evaluation on the edge vectors of a face,
 which equals `k!` times the face integral since traces are constant), and are linearly
-independent. Not yet: spanning `𝓟₁⁻Λᵏ` (M2), meshes and global spaces (M3), commuting
+independent. **M2 done** (`DeRham/Dimension.lean`, `DeRham/WhitneyBasis.lean`):
+`dim 𝓟₁⁻Λᵏ ≤ C(n+1,k+1)`, so the Whitney forms are a basis of `𝓟₁⁻Λᵏ` (`span_whitney`), with
+the interpolation formula `ω = ∑_σ (ℓ_σ ω / k!) φ_σ` (`eq_sum_whitney`), unisolvence of the face
+degrees of freedom (`eq_zero_of_dof_eq_zero`), and constant traces on `k`-faces. Not yet: meshes and global spaces (M3), commuting
 projections (M4), convergence (M5).
 
 ## Not done (see `docs/plan/00-overview.md`)
