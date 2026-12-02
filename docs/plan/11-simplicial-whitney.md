@@ -62,6 +62,28 @@ Original outline:
 
 ## M4 — Commuting projection
 
+**Refined plan (Christiansen–Winther smoothed projection).**
+`π_h = (I_h R|_{V_h})⁻¹ I_h R`, where `R` is a smoothing operator that commutes with `d` and
+`I_h` is the canonical face-integral interpolant.
+* **M4a — commuting smoothing on the box** (`DeRham/Smoothing.lean`).
+  * `R_s ω = ∫ ρ(y) Φ_{s,y}^* ω dy` with `Φ_{s,y}(x) = c + (1−s)(x − c) + s r y`. These
+    maps send a neighbourhood of the closed box into the open box.
+  * Properties: smooth; uniformly `L²`-bounded; `d R_s = R_s d` on `HΛ`; `R_s ω → ω`.
+  * Corollary: **smooth forms are dense in `HΛ(box)`**.
+* **M4b — integration over simplices and Stokes.** Face integrals by pullback to a reference
+  simplex, Stokes' theorem for smooth forms (via a cube-to-simplex collapse and Mathlib's
+  divergence theorem on boxes), and the canonical interpolant with `I_h d = d I_h` on smooth
+  forms.
+* **M4c — local estimates on the Kuhn mesh.** These use translation invariance: finitely many
+  reference configurations, scaling, and equivalence of norms on finite-dimensional spaces.
+  * `‖I_h R_s ω‖ ≤ C ‖ω‖` uniformly, for `s = δ h`.
+  * `‖v − I_h R_s v‖ ≤ C δ ‖v‖` on `V_h`, by an inverse estimate.
+* **M4d — inversion and assembly.** For `δ` small, `I_h R_s|_{V_h}` is invertible with a
+  uniformly bounded inverse (Neumann series). `π_h` is then a cochain projection bounded
+  uniformly in `h`.
+
+Original outline:
+
 A dual system in the sense of `Discrete/DualSystem.lean`: smooth dual forms `Ψ_σ`
 biorthogonal to `φ_τ`, with `δΨ` in the span of `Ψ`. Candidates:
 * mollified face currents, made biorthogonal by inverting on the discrete space
