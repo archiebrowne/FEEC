@@ -150,6 +150,16 @@ integration by parts on the box against sine factors, `BoxIBP`) and of the coexa
 Limits: extending to all of `H¹(box)` by density is not formalised; several helpers in
 `RateC1.lean` and the main theorem use `maxHeartbeats 400000`.
 
+## Whitney forms on a simplex (I.4 milestone M1; plan: `docs/plan/11-simplicial-whitney.md`)
+
+`DeRham/WhitneySimplex.lean`, `DeRham/WhitneyDOF.lean`: for a simplex given by an affine basis,
+the barycentric Whitney forms `φ_τ = k! ∑ⱼ (−1)ʲ λ_{τⱼ} dλ_{τ₀} ∧ ⋯ ∧ dλ_{τₖ}` (`dλⱼ` omitted
+in the `j`-th term) satisfy `dφ_τ = (k+1)! dλ_{τ₀} ∧ ⋯ ∧ dλ_{τₖ}`, lie in `𝓟₁⁻Λᵏ`, are dual to
+the face degrees of freedom (`whitney_apply_face`: evaluation on the edge vectors of a face,
+which equals `k!` times the face integral since traces are constant), and are linearly
+independent. Not yet: spanning `𝓟₁⁻Λᵏ` (M2), meshes and global spaces (M3), commuting
+projections (M4), convergence (M5).
+
 ## Not done (see `docs/plan/00-overview.md`)
 
 * Closedness of the `L²` de Rham complex on domains other than boxes (star-shaped,

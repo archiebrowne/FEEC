@@ -3,7 +3,7 @@
 [Part I.4](08-next-steps.md) is a multi-session project. It is split into milestones that
 each end in a compiled, `sorry`-free result.
 
-## M1 — Whitney forms on one simplex (`DeRham/WhitneySimplex.lean`)
+## M1 — Whitney forms on one simplex (`DeRham/WhitneySimplex.lean`) — done
 
 Data: an affine basis `b : AffineBasis (Fin (n + 1)) ℝ E`, so the vertices span the
 simplex. `λᵢ = b.coord i` are the barycentric coordinates and `gᵢ` the gradient of `λᵢ`.
